@@ -1490,8 +1490,15 @@
             renderLeaderboard(lastPlayedMode);
 
             if (mode === "ai") {
-              showOutcome(winner === "X" ? "win" : "lose");
+              if (winner === "X") {
+                confettiPop(); //PLAYER WIN
+                showOutcome("win");
+              } else {
+                loseShake(); // AI WIN
+                showOutcome("lose");
+              }
             } else {
+              confettiPop(); //MULTIPLAYER WIN
               showOutcome("win");
             }
 
