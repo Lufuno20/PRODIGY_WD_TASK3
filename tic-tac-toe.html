@@ -1514,6 +1514,9 @@
           saveScores();
           addScoreEntry("DRAW");
 
+          if (mode === "ai") {
+            loseShake(); // subtle tension on draw
+          }
           showOutcome("draw");
           return true;
         }
